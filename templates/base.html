@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Examen final de Programación Web: ejercicios de Flask.">
+  <title>{% block title %}Examen final · Flask{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="{{ url_for('inicio') }}"><span class="brand-symbol">F</span> Flask <span class="brand-muted">/ Examen final</span></a>
+    <nav class="site-nav" aria-label="Navegación principal">
+      <a href="{{ url_for('inicio') }}">Inicio</a>
+      <a href="{{ url_for('instrucciones') }}">Instrucciones</a>
+    </nav>
+  </header>
+  <main class="main-area">
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="site-footer">Programación Web · Iplacex · Ejercicios con Python y Flask</footer>
+</body>
+</html>

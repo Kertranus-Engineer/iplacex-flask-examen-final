@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block title %}Instrucciones · Examen final{% endblock %}
+{% block content %}
+<section class="form-card card">
+  <a class="back" href="{{ url_for('inicio') }}">← Volver al menú</a>
+  <p class="eyebrow">AYUDA</p>
+  <h1>Cómo usar los ejercicios</h1>
+  <p><strong>Ejercicio 1:</strong> escribe tu nombre, edad y cantidad de tarros. El precio por unidad es $9.000. Se aplica un 15 % entre los 18 y los 30 años, y un 25 % para mayores de 30. Los menores de 18 no tienen descuento.</p>
+  <p><strong>Ejercicio 2:</strong> el formulario verifica las credenciales de ejemplo indicadas en la pauta y muestra un mensaje de bienvenida o de error.</p>
+  <p class="muted">Este proyecto es una demostración académica local y no un sistema real de compras ni autenticación.</p>
+  <a class="btn blue inline-link" href="{{ url_for('inicio') }}">Ir al inicio</a>
+</section>
+{% endblock %}

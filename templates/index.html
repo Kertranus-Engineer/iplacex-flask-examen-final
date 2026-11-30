@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block title %}Inicio · Examen final Flask{% endblock %}
+{% block content %}
+<section class="welcome card">
+  <p class="eyebrow">PROGRAMACIÓN WEB · EXAMEN FINAL</p>
+  <h1>Selecciona un ejercicio</h1>
+  <p>Elige una opción para ingresar los datos en su formulario.</p>
+  <div class="exercise-grid">
+    <a class="exercise-tile purple" href="{{ url_for('ejercicio1') }}">
+      <span class="exercise-number">01</span><strong>Ejercicio 1</strong>
+      <small>Cálculo de compras</small><span aria-hidden="true" class="arrow">↗</span>
+    </a>
+    <a class="exercise-tile green" href="{{ url_for('ejercicio2') }}">
+      <span class="exercise-number">02</span><strong>Ejercicio 2</strong>
+      <small>Inicio de sesión</small><span aria-hidden="true" class="arrow">↗</span>
+    </a>
+  </div>
+</section>
+{% endblock %}

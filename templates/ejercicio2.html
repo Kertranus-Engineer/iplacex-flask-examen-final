@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block title %}Inicio de sesión · Ejercicio 2{% endblock %}
+{% block content %}
+<section class="form-card card">
+  <a class="back" href="{{ url_for('inicio') }}">← Volver al menú</a>
+  <p class="eyebrow">EJERCICIO 2</p>
+  <h1>Inicio de sesión</h1>
+  <p class="lead">Ingresa el usuario y la contraseña del ejercicio para comprobar el acceso.</p>
+  <form action="{{ url_for('ejercicio2') }}" method="post" novalidate>
+    <div class="field"><label for="usuario">Ingresa tu nombre</label>
+      <input id="usuario" name="usuario" type="text" autocomplete="username" maxlength="100" required placeholder="Nombre de usuario" value="{{ usuario }}"></div>
+    <div class="field"><label for="contrasena">Ingresa tu contraseña</label>
+      <input id="contrasena" name="contrasena" type="password" autocomplete="off" required placeholder="Contraseña"></div>
+    <button class="btn blue" type="submit">Verificar</button>
+  </form>
+  {% if error %}<div class="message error" role="alert">{{ error }}</div>{% endif %}
+  {% if resultado %}<div class="message success" role="status">{{ resultado }}</div>{% endif %}
+</section>
+{% endblock %}

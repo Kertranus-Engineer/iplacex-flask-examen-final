@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block title %}Cálculo de compras · Ejercicio 1{% endblock %}
+{% block content %}
+<section class="form-card card">
+  <a class="back" href="{{ url_for('inicio') }}">← Volver al menú</a>
+  <p class="eyebrow">EJERCICIO 1</p>
+  <h1>Cálculo de compras</h1>
+  <p class="lead">Cada tarro de pintura cuesta <strong>$9.000</strong>. El descuento se aplica según la edad.</p>
+  <form action="{{ url_for('ejercicio1') }}" method="post" novalidate>
+    <div class="field"><label for="nombre">Ingresa tu nombre</label>
+      <input id="nombre" name="nombre" type="text" autocomplete="name" maxlength="100" required placeholder="Ej. Felipe" value="{{ valores.nombre }}"></div>
+    <div class="field"><label for="edad">Ingresa tu edad</label>
+      <input id="edad" name="edad" type="number" inputmode="numeric" min="0" step="1" required placeholder="Ej. 32" value="{{ valores.edad }}"></div>
+    <div class="field"><label for="cantidad">Ingresa la cantidad de tarros de pintura a comprar</label>
+      <input id="cantidad" name="cantidad" type="number" inputmode="numeric" min="1" step="1" required placeholder="Ej. 10" value="{{ valores.cantidad }}"></div>
+    <button type="submit" class="btn blue">Calcular</button>
+  </form>
+  {% if error %}<div class="message error" role="alert">{{ error }}</div>{% endif %}
+  {% if resultado %}
+  <section class="result-panel" aria-live="polite" aria-label="Resultado de la compra">
+    <p class="result-heading">Resultado de la compra</p>
+    <dl class="result-list">
+      <div><dt>Nombre del cliente</dt><dd>{{ resultado.nombre }}</dd></div>
+      <div><dt>Cantidad de tarros</dt><dd>{{ resultado.cantidad }}</dd></div>
+      <div><dt>Total sin descuento</dt><dd>{{ resultado.subtotal | pesos }}</dd></div>
+      <div><dt>Descuento ({{ resultado.porcentaje }} %)</dt><dd>− {{ resultado.descuento | pesos }}</dd></div>
+      <div class="total-row"><dt>Total a pagar</dt><dd>{{ resultado.total | pesos }}</dd></div>
+    </dl>
+  </section>
+  {% endif %}
+</section>
+{% endblock %}
